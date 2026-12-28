@@ -1,4 +1,4 @@
-# README: Providence version 2.0.12
+# README: Providence version 2.0.14
 
 ### About CollectiveAccess
 
@@ -8,33 +8,19 @@ A web-based suite of applications providing a framework for management, descript
 
 CollectiveAccess is freely available under the open source GNU Public License version 3, meaning that it is free to download, use and share without licensing restrictions.
 
-### About CollectiveAccess 2.0.12
+### About CollectiveAccess 2.0.14
 
-This version of CollectiveAccess is compatible with PHP versions 8.2, 8.3, 8.4 and 8.5. It cannot be run with PHP versions prior to 8.2. 
+This version of CollectiveAccess is compatible with PHP versions 8.4, 8.5 and 8.6. It cannot be run with PHP versions prior to 8.4. 
 
-Version 2.0.12 provides many bug fixes, minor improvements and a handful of new features:
+Version 2.0.14 provides security fixes and minor improvements:
 
-* Cleaned up user interface translations and implemented new built-in system for generating GNU GetText-compatible locale files. (Thanks @yelto)
-* Expanded display template system now supports display of previous metadata values and value histories.
-* Updated Getty vocabularies support (AAT, TGN and ULAN) for operation with new-architecture Getty services.
-* Added integration with FotoWare DAMS application. FotoWare URLs entered into media representation bundle URL field will cause FotoWare-hosted media to be pulled into CollectiveAccess.
-* Whisper-generated transcriptions for audio and video files are now indexed with timecode for search, enabling the search engine to return audio/video matches cued to specified timecode.
-* Added additional fine-grain options to control where `prepopulate` plugin rules are applied.
-* Extended `prepopulate` plugin to support triggering of rules when related (dependent) records are modified.
-* Added support for HTML5 elements in HTMLPurifier-filtered content. (Thanks @Monica-Wood)
-* MP4 videos that are not encoded for playback in web browsers are now detected and transcoded.
-* Replication framework now supports simultaneous synchronization of multiple systems.
-* Expanded checks to prevent unintended multiple-submission of forms.
-* JWT signing keys used by the GraphQL API are now automatically generated, removing need for configuration.
-* Options to disable API services are now provided in `app.conf`. Services are now disabled by default.
-* Implemented support for Orbitvu 360 degree image format.
-* Implemented support for Japanese Gengo dates
-
-Thanks to @yelto, @monica-wood, @behnaz-zarriz, @peterjanssens, @mthsps, @mark1ewis and @wrockwood for contributions to version 2.0.12.
-
-Please note that updating to 2.0.12 will clear the search index and require a **full reindex**. For very large systems reindexing may take several hours during which search functionality will be degraded. Please plan the timing of your update accordingly.
-
-Also please note that the REST, GraphQL, replication and "Simple" service APIs are now disabled by default. If you are using any of these service interfaces you must set the relevant option in `app.conf`: `graphql_services_enabled`, `simple_services_enabled`, `replication_services_enabled` and/or `rest_services_enabled`.
+* You can now set the `__CA_TRUST_PROXY__` constant in `setup.php` to trust reverse proxies to report correct user IP addresses. As of 2.0.14 you must enumerate the proxies used in `request_ip_trusted_proxies` setting, otherwise the reported IP (which will be for the reverse proxy, not the user) will be used. Setting `__CA_TRUST_PROXY__` allows for the pre-2.0.14 behavior where all proxies are implicitly trusted to report truthfully and the addresses they report are used as-provided. 
+* The display template debugger now requires administrative access.
+* User password-related user fields are no longer accessible in display templates. Previous to this version, it was possible to include passwords and user preference settings in a display template, potentially disclosing sensitive data.
+* An obsolete GraphQL endpoint for submission of data via an now-unsupported client application was removed.
+* IIIF image manifests are no longer served unless user is logged in.
+* Now enforce site page (content management) editor actions (create, edit, delete). They had previously been ignored.
+* Now enforce object editor actions when creating components. They had previously been ignored.
 
 
 ### What's New in 2.0
